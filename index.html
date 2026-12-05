@@ -34,7 +34,7 @@ footer{text-align:center;padding:20px;color:#9a8a69;font-size:11px}
 <div id="content"><div id="status">情報を読み込んでいます…</div></div>
 </main><footer>出演情報</footer>
 <script>
-const API_URL='【ここにGASのウェブアプリURL】';
+const API_URL='https://script.google.com/macros/s/AKfycbwaEbzRniWzjCSXbNfD4PIhxk6V-ro9HTZqlhqJqmDQYBjciEhVrQmf_7bCZ0liomZa3Q/exec';
 const $=id=>document.getElementById(id);
 function load(month=''){
  if(!API_URL.startsWith('https://')){$('status').textContent='管理者がGASのURLを設定してください。';return}
