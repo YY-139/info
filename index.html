@@ -1,6 +1,8 @@
 <!doctype html>
-<html lang="ja"><head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="出演情報・ライブ詳細はこちら">
 <meta property="og:type" content="website">
 <meta property="og:title" content="出演情報">
@@ -12,74 +14,356 @@
 <meta name="twitter:image" content="ogp.png">
 <title>出演情報</title>
 <style>
-:root{--yellow:#f7d65d;--cream:#fff9e8;--brown:#59452f;--pink:#f5c6c5;--line:#eadfbf}
-*{box-sizing:border-box}body{margin:0;background:#fffdf6;color:var(--brown);font-family:system-ui,"Noto Sans JP",sans-serif}
-header{text-align:center;background:linear-gradient(130deg,#fff1ad,#fffaf0);padding:20px 14px 16px;border-bottom:1px solid var(--line)}
-header img{width:min(100%,720px);height:auto;border-radius:14px}
-main{max-width:820px;margin:auto;padding:14px;display:grid;gap:14px}
-section{background:white;border:1px solid var(--line);border-radius:16px;padding:15px;box-shadow:0 3px 12px #66501a0b}
-h1{font-size:22px;margin:0 0 10px}h2{font-size:17px;margin:0 0 12px;border-bottom:2px solid #f5df8a;padding-bottom:8px}
-select{font:inherit;padding:9px;border:1px solid var(--line);border-radius:9px;background:#fffefa;color:var(--brown)}
-.item{padding:11px 0;border-bottom:1px dashed var(--line)}.item:last-child{border:0}
-.date{font-weight:800;color:#a56a20}.venue{font-weight:700;margin-top:3px}.note{font-size:13px;white-space:pre-wrap;line-height:1.6;margin-top:4px}
-a.ticket{display:inline-block;background:#f7d65d;color:#59452f;text-decoration:none;font-weight:700;border-radius:999px;padding:9px 14px;margin:7px 6px 0 0}
-.muted{font-size:13px;color:#88785b}.archive{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
-footer{text-align:center;padding:20px;color:#9a8a69;font-size:11px}
-#status{padding:12px;text-align:center;color:#88785b;font-size:13px}
-@media(min-width:700px){main{padding:22px}.twocol{display:grid;grid-template-columns:1fr 1fr;gap:12px}}
-</style></head><body>
-<header><img src="ogp.png" alt="出演情報"></header>
+:root{
+  --yellow:#f7d65d;
+  --yellow-deep:#edc443;
+  --cream:#fff9e8;
+  --paper:#fffefa;
+  --brown:#59452f;
+  --brown-soft:#806b50;
+  --pink:#f5c6c5;
+  --pink-deep:#e9a9ad;
+  --orange:#f5b47c;
+  --line:#eadfbf;
+  --shadow:0 7px 0 rgba(224,190,91,.18),0 12px 28px rgba(103,76,31,.07);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  color:var(--brown);
+  font-family:"Hiragino Kaku Gothic ProN","Yu Gothic",Meiryo,system-ui,sans-serif;
+  background-color:#fffaf0;
+  background-image:
+    radial-gradient(circle at 8% 12%,rgba(247,214,93,.22) 0 2px,transparent 2.8px),
+    radial-gradient(circle at 92% 28%,rgba(245,198,197,.28) 0 2px,transparent 2.8px),
+    radial-gradient(ellipse at 50% 0%,#fff4c9 0%,transparent 58%);
+  background-size:34px 34px,42px 42px,100% 520px;
+  line-height:1.6;
+}
+button,select{font:inherit}
+header{
+  position:relative;
+  overflow:hidden;
+  text-align:center;
+  padding:26px 16px 24px;
+  background:linear-gradient(145deg,#fff0a9 0%,#fff9e9 56%,#ffe8df 100%);
+  border-bottom:2px solid #f2dfa2;
+}
+header:before,header:after{
+  content:"";
+  position:absolute;
+  border-radius:50%;
+  pointer-events:none;
+}
+header:before{
+  width:190px;height:190px;left:-74px;top:-100px;
+  border:16px solid rgba(255,255,255,.55);
+  box-shadow:0 0 0 8px rgba(247,214,93,.16);
+}
+header:after{
+  width:135px;height:135px;right:-48px;bottom:-82px;
+  background:rgba(245,198,197,.28);
+  border:8px solid rgba(255,255,255,.5);
+}
+.header-inner{position:relative;z-index:1;max-width:760px;margin:auto}
+header img{
+  display:block;
+  width:min(100%,720px);
+  height:auto;
+  margin:0 auto;
+  border-radius:20px;
+  filter:drop-shadow(0 7px 0 rgba(255,255,255,.85)) drop-shadow(0 10px 14px rgba(113,80,29,.12));
+}
+.header-caption{
+  display:inline-block;
+  margin:15px auto 0;
+  padding:5px 17px 6px;
+  color:#8d7042;
+  background:rgba(255,255,255,.78);
+  border:1px solid rgba(230,204,128,.8);
+  border-radius:999px;
+  font-size:11px;
+  font-weight:800;
+  letter-spacing:.16em;
+}
+main{width:min(100%,850px);margin:0 auto;padding:20px 14px 34px}
+.archive-wrap{
+  position:relative;
+  display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;
+  padding:15px 16px;
+  margin:0 0 18px;
+  background:rgba(255,255,255,.88);
+  border:2px solid #fff;
+  border-radius:22px;
+  box-shadow:var(--shadow);
+}
+.archive-wrap:before{
+  content:"";position:absolute;top:-7px;left:25px;width:48px;height:14px;
+  background:rgba(245,198,197,.75);border-radius:3px;transform:rotate(-5deg);
+}
+.archive-label{font-size:13px;font-weight:900;letter-spacing:.08em}
+.select-wrap{position:relative}
+select{
+  appearance:none;
+  min-width:145px;
+  padding:10px 38px 10px 15px;
+  color:var(--brown);
+  background:#fff9e7;
+  border:1.5px solid #efd98d;
+  border-radius:999px;
+  font-weight:800;
+  outline:none;
+  cursor:pointer;
+}
+.select-wrap:after{
+  content:"⌄";position:absolute;right:15px;top:6px;
+  color:#a27a31;font-size:18px;pointer-events:none;
+}
+#content{display:grid;gap:18px}
+section.panel{
+  position:relative;
+  padding:18px 17px 15px;
+  background:rgba(255,255,255,.94);
+  border:2px solid #fff;
+  border-radius:24px;
+  box-shadow:var(--shadow);
+  overflow:hidden;
+}
+section.panel:after{
+  content:"";position:absolute;right:-23px;top:-28px;width:82px;height:82px;
+  border-radius:50%;background:rgba(247,214,93,.16);pointer-events:none;
+}
+.panel-heading{
+  position:relative;z-index:1;
+  display:flex;align-items:center;gap:10px;
+  margin:0 0 14px;
+  padding:0 2px 11px;
+  border-bottom:2px dashed #f0dfac;
+  font-size:18px;font-weight:900;letter-spacing:.035em;
+}
+.heading-mark{
+  display:grid;place-items:center;flex:0 0 34px;height:34px;
+  color:#8b682d;background:#fff0a9;border:2px solid #fff;
+  border-radius:12px;box-shadow:0 2px 0 #edcf70;
+  font-size:17px;transform:rotate(-5deg);
+}
+.panel-schedules .heading-mark{background:#fff0a9}
+.panel-events .heading-mark{background:#ffe3d2}
+.panel-perks .heading-mark{background:#ffe4e7}
+.panel-important .heading-mark{background:#f9d6dc}
+.item{
+  position:relative;
+  padding:13px 14px;
+  margin:0 0 11px;
+  background:#fffdf6;
+  border:1.5px solid #f1e6c8;
+  border-radius:17px;
+}
+.item:last-child{margin-bottom:1px}
+.panel-schedules .item:nth-of-type(even){background:#fffaf0}
+.panel-events .item{background:#fffaf7;border-color:#f4dfd3}
+.panel-perks .item{background:#fff8f8;border-color:#f2dddd}
+.panel-important .item{
+  background:linear-gradient(135deg,#fff5f4,#fffaf0);
+  border:1.5px solid #efc8c9;
+  box-shadow:inset 4px 0 0 #efb5b7;
+}
+.date{
+  display:inline-block;
+  color:#9a6c1d;
+  background:#fff0b5;
+  border:1px solid #f2df9d;
+  border-radius:999px;
+  padding:3px 11px;
+  font-size:13px;font-weight:900;
+  letter-spacing:.025em;
+}
+.venue{font-weight:900;font-size:16px;margin-top:7px}
+.note{font-size:13px;color:var(--brown-soft);white-space:pre-wrap;line-height:1.75;margin-top:6px}
+.item strong{font-size:15px;font-weight:900}
+a.ticket{
+  display:inline-flex;align-items:center;justify-content:center;gap:7px;
+  min-height:37px;
+  background:linear-gradient(180deg,#ffe98d,#f7d65d);
+  color:#624b25;text-decoration:none;font-weight:900;font-size:12px;
+  border:1.5px solid #f0cf5c;border-radius:999px;
+  padding:8px 15px;margin:10px 5px 0 0;
+  box-shadow:0 3px 0 #e9c24e;
+  transition:transform .15s ease,box-shadow .15s ease;
+}
+a.ticket:after{content:"↗";font-size:12px}
+a.ticket:active{transform:translateY(2px);box-shadow:0 1px 0 #e9c24e}
+.panel-important a.ticket{background:linear-gradient(180deg,#fbd8d8,#f3bfc2);border-color:#eab0b4;box-shadow:0 3px 0 #dfa2a7;color:#70464a}
+.muted{font-size:13px;color:#98866a}
+.empty-state{
+  padding:23px 16px;text-align:center;
+  background:rgba(255,255,255,.88);
+  border:2px dashed #ead9a8;border-radius:20px;
+}
+.empty-state .empty-star{display:block;color:#e7bf52;font-size:25px;margin-bottom:4px}
+#status{padding:20px 12px;text-align:center;color:#88785b;font-size:13px}
+footer{
+  position:relative;text-align:center;padding:18px 12px 26px;
+  color:#a08b68;font-size:11px;letter-spacing:.12em;
+}
+footer:before{content:"✳  ✧  ✳";display:block;color:#e8c65e;font-size:15px;letter-spacing:.55em;margin-bottom:5px}
+@media(min-width:700px){
+  main{padding:26px 22px 42px}
+  section.panel{padding:21px 22px 18px}
+  .panel-schedules .item{padding:15px 17px}
+  .twocol{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+}
+@media(max-width:420px){
+  header{padding:20px 13px 19px}
+  main{padding:16px 11px 28px}
+  section.panel{padding:15px 13px 13px;border-radius:21px}
+  .panel-heading{font-size:16px}
+  .item{padding:11px 12px}
+  .archive-wrap{gap:8px}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="header-inner">
+    <img src="ogp.png" alt="出演情報">
+    <div class="header-caption">LIVE & EVENT INFORMATION</div>
+  </div>
+</header>
+
 <main>
-<section><div class="archive"><strong>月を選択</strong><select id="month"></select></div></section>
-<div id="content"><div id="status">情報を読み込んでいます…</div></div>
-</main><footer>出演情報</footer>
+  <div class="archive-wrap">
+    <label class="archive-label" for="month">月を選択</label>
+    <div class="select-wrap"><select id="month" aria-label="表示する月を選択"></select></div>
+  </div>
+  <div id="content"><div id="status">情報を読み込んでいます…</div></div>
+</main>
+<footer>出演情報</footer>
+
 <script>
 const API_URL='https://script.google.com/macros/s/AKfycbwaEbzRniWzjCSXbNfD4PIhxk6V-ro9HTZqlhqJqmDQYBjciEhVrQmf_7bCZ0liomZa3Q/exec';
 const $=id=>document.getElementById(id);
+
 function load(month=''){
- if(!API_URL.startsWith('https://')){$('status').textContent='管理者がGASのURLを設定してください。';return}
- const cb='showData';
- window.showData=data=>{
-  const sel=$('month');const old=sel.value;sel.innerHTML='';
-  (data.months||[]).forEach(m=>{const o=document.createElement('option');o.value=m;o.textContent=m.replace('-','年')+'月';sel.append(o)});
-  if(month && (data.months||[]).includes(month))sel.value=month;
-  else if(old && (data.months||[]).includes(old))sel.value=old;
-  else sel.value=data.latestMonth||'';
-  render(data.data);
- };
- const s=document.createElement('script');s.src=API_URL+'?action=public&month='+encodeURIComponent(month)+'&callback='+cb+'&_='+Date.now();
- s.onerror=()=>{$('status').textContent='情報を読み込めませんでした。管理者にお問い合わせください。'};
- document.body.append(s);
+  if(!API_URL.startsWith('https://')){
+    $('status').textContent='管理者がGASのURLを設定してください。';
+    return;
+  }
+  const cb='showData';
+  window.showData=data=>{
+    const sel=$('month');
+    const old=sel.value;
+    sel.innerHTML='';
+    (data.months||[]).forEach(m=>{
+      const o=document.createElement('option');
+      o.value=m;
+      o.textContent=m.replace('-','年')+'月';
+      sel.append(o);
+    });
+    if(month && (data.months||[]).includes(month))sel.value=month;
+    else if(old && (data.months||[]).includes(old))sel.value=old;
+    else sel.value=data.latestMonth||'';
+    render(data.data);
+  };
+  const s=document.createElement('script');
+  s.src=API_URL+'?action=public&month='+encodeURIComponent(month)+'&callback='+cb+'&_='+Date.now();
+  s.onerror=()=>{
+    $('content').innerHTML='<div class="empty-state"><span class="empty-star">✧</span><p class="muted">情報を読み込めませんでした。管理者にお問い合わせください。</p></div>';
+  };
+  document.body.append(s);
 }
+
 function render(d){
- const root=$('content');root.innerHTML='';
- if(!d){root.innerHTML='<section><p class="muted">この月の公開情報はありません。</p></section>';return}
- const addSection=(title,items,fn)=>{
-  if(!items||!items.length)return;
-  const sec=document.createElement('section');const h=document.createElement('h2');h.textContent=title;sec.append(h);
-  items.forEach(item=>{const div=document.createElement('div');div.className='item';fn(div,item);sec.append(div)});
-  root.append(sec);
- };
- addSection('出演スケジュール',d.schedules,(el,x)=>{
-  const date=document.createElement('div');date.className='date';date.textContent=x.date||'日程未定';el.append(date);
-  const venue=document.createElement('div');venue.className='venue';venue.textContent=x.venue||'';el.append(venue);
-  if(x.note){const n=document.createElement('div');n.className='note';n.textContent=x.note;el.append(n)}
-  if(x.url)addLink(el,x.url,x.linkLabel||'詳細・チケットはこちら');
- });
- addSection('ライブ詳細',d.events,(el,x)=>{
-  const h=document.createElement('strong');h.textContent=x.title||x.date||'ライブ情報';el.append(h);
-  const n=document.createElement('div');n.className='note';n.textContent=[x.date,x.venue,x.time,x.price,x.detail].filter(Boolean).join('\\n');el.append(n);
-  if(x.url)addLink(el,x.url,x.linkLabel||'チケットはこちら');
- });
- addSection('月間特典',d.perks,(el,x)=>{el.textContent=[x.condition,x.benefit].filter(Boolean).join('：')});
- addSection('重要ライブ・特典',d.importantLives,(el,x)=>{
-  const h=document.createElement('strong');h.textContent=x.title||x.date||'対象ライブ';el.append(h);
-  const n=document.createElement('div');n.className='note';n.textContent=x.detail||'';el.append(n);
-  if(x.url)addLink(el,x.url,x.linkLabel||'詳細はこちら');
- });
- if(!root.children.length)root.innerHTML='<section><p class="muted">この月の情報はまだ登録されていません。</p></section>';
+  const root=$('content');
+  root.innerHTML='';
+  if(!d){
+    root.innerHTML='<div class="empty-state"><span class="empty-star">✧</span><p class="muted">この月の公開情報はありません。</p></div>';
+    return;
+  }
+
+  const addSection=(title,items,kind,fn)=>{
+    if(!items||!items.length)return;
+    const sec=document.createElement('section');
+    sec.className='panel panel-'+kind;
+    const h=document.createElement('h2');
+    h.className='panel-heading';
+    const mark=document.createElement('span');
+    mark.className='heading-mark';
+    mark.textContent=kind==='schedules'?'♪':kind==='events'?'✦':kind==='perks'?'♡':'★';
+    h.append(mark,document.createTextNode(title));
+    sec.append(h);
+    items.forEach(item=>{
+      const div=document.createElement('div');
+      div.className='item';
+      fn(div,item);
+      sec.append(div);
+    });
+    root.append(sec);
+  };
+
+  addSection('出演スケジュール',d.schedules,'schedules',(el,x)=>{
+    const date=document.createElement('div');
+    date.className='date';
+    date.textContent=x.date||'日程未定';
+    el.append(date);
+    const venue=document.createElement('div');
+    venue.className='venue';
+    venue.textContent=x.venue||'';
+    el.append(venue);
+    if(x.note){
+      const n=document.createElement('div');
+      n.className='note';
+      n.textContent=x.note;
+      el.append(n);
+    }
+    if(x.url)addLink(el,x.url,x.linkLabel||'詳細・チケットはこちら');
+  });
+
+  addSection('ライブ詳細',d.events,'events',(el,x)=>{
+    const h=document.createElement('strong');
+    h.textContent=x.title||x.date||'ライブ情報';
+    el.append(h);
+    const n=document.createElement('div');
+    n.className='note';
+    n.textContent=[x.date,x.venue,x.time,x.price,x.detail].filter(Boolean).join('\n');
+    el.append(n);
+    if(x.url)addLink(el,x.url,x.linkLabel||'チケットはこちら');
+  });
+
+  addSection('月間特典',d.perks,'perks',(el,x)=>{
+    el.textContent=[x.condition,x.benefit].filter(Boolean).join('：');
+  });
+
+  addSection('重要ライブ・特典',d.importantLives,'important',(el,x)=>{
+    const h=document.createElement('strong');
+    h.textContent=x.title||x.date||'対象ライブ';
+    el.append(h);
+    const n=document.createElement('div');
+    n.className='note';
+    n.textContent=x.detail||'';
+    el.append(n);
+    if(x.url)addLink(el,x.url,x.linkLabel||'詳細はこちら');
+  });
+
+  if(!root.children.length){
+    root.innerHTML='<div class="empty-state"><span class="empty-star">✧</span><p class="muted">この月の情報はまだ登録されていません。</p></div>';
+  }
 }
-function addLink(parent,url,label){if(!/^https?:\/\//i.test(url))return;const a=document.createElement('a');a.className='ticket';a.href=url;a.target='_blank';a.rel='noopener noreferrer';a.textContent=label;parent.append(a)}
+
+function addLink(parent,url,label){
+  if(!/^https?:\/\//i.test(url))return;
+  const a=document.createElement('a');
+  a.className='ticket';
+  a.href=url;
+  a.target='_blank';
+  a.rel='noopener noreferrer';
+  a.textContent=label;
+  parent.append(a);
+}
+
 $('month').addEventListener('change',()=>load($('month').value));
 load();
-</script></body></html>
+</script>
+</body>
+</html>
