@@ -79,7 +79,7 @@ function render(d){
  });
  if(!root.children.length)root.innerHTML='<section><p class="muted">この月の情報はまだ登録されていません。</p></section>';
 }
-function addLink(parent,url,label){if(!/^https?:\\/\\//i.test(url))return;const a=document.createElement('a');a.className='ticket';a.href=url;a.target='_blank';a.rel='noopener noreferrer';a.textContent=label;parent.append(a)}
+function addLink(parent,url,label){if(!/^https?:\/\//i.test(url))return;const a=document.createElement('a');a.className='ticket';a.href=url;a.target='_blank';a.rel='noopener noreferrer';a.textContent=label;parent.append(a)}
 $('month').addEventListener('change',()=>load($('month').value));
 load();
 </script></body></html>
