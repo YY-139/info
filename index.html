@@ -29,6 +29,42 @@ main{width:min(100%,850px);margin:0 auto;padding:24px 14px 38px}.archive-wrap{po
 a.ticket{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:39px;background:linear-gradient(180deg,#ffeb9c,#ffd34f);color:#624922;text-decoration:none;font-weight:1000;font-size:12px;border:2px solid #fff;border-radius:999px;padding:8px 16px;margin:11px 6px 0 0;box-shadow:0 3px 0 #e4b83e,0 0 0 1px #edc85e;transition:transform .15s ease,box-shadow .15s ease}a.ticket:after{content:"↗";font-size:12px}a.ticket:active{transform:translateY(2px);box-shadow:0 1px 0 #e4b83e}.panel-important a.ticket{background:linear-gradient(180deg,#ffdcd8,#f5b9b4);box-shadow:0 3px 0 #df9e99,0 0 0 1px #eab0aa;color:#70464a}.muted{font-size:13px;color:#98866a}.empty-state{padding:26px 16px;text-align:center;background:rgba(255,255,255,.92);border:3px dashed #ead28a;border-radius:23px;box-shadow:var(--shadow)}.empty-state .empty-star{display:block;color:#e7bf52;font-size:29px;margin-bottom:4px;text-shadow:1px 2px #fff0b5}#status{padding:22px 12px;text-align:center;color:#88785b;font-size:13px}footer{position:relative;text-align:center;padding:20px 12px 29px;color:#9a805b;font-size:11px;letter-spacing:.13em}footer:before{content:"☀  ✧  ☾  ✧  ☀";display:block;color:#e6bd4f;font-size:17px;letter-spacing:.4em;margin-bottom:5px}
 @media(min-width:700px){main{padding:29px 22px 46px}section.panel{padding:22px 23px 19px}.panel-schedules .item{padding:16px 18px}.twocol{display:grid;grid-template-columns:1fr 1fr;gap:12px}}
 @media(max-width:420px){header{padding:19px 12px 22px}header img{border-radius:17px;border-width:4px}main{padding:18px 11px 30px}section.panel{padding:16px 13px 14px;border-radius:23px}.panel-heading{font-size:17px}.item{padding:12px 12px}.archive-wrap{gap:9px}.header-inner:before{left:0}.header-inner:after{right:0}}
+
+/* 手描きアイドル告知ポスター風の仕上げ */
+:root{--brown:#654329;--soft:#927454;--shadow:0 5px 0 rgba(235,190,74,.28),0 11px 22px rgba(112,74,37,.08)}
+body{font-family:"Hiragino Maru Gothic ProN","Yu Gothic",Meiryo,sans-serif;background-image:radial-gradient(circle at 12px 12px,rgba(255,202,94,.28) 1.6px,transparent 2px),radial-gradient(circle at 5px 5px,rgba(248,177,166,.19) 1.2px,transparent 2px),linear-gradient(180deg,#fff8df,#fffdf3 42%,#fff8e8);background-size:29px 29px,43px 43px,100% 100%}
+header{background:linear-gradient(145deg,#ffdf59 0%,#fff0a9 46%,#ffd9cf 100%);border-bottom:5px solid #fff;box-shadow:0 5px 0 #edc85d,0 10px 20px rgba(132,91,36,.06)}
+.header-caption{font-family:"Hiragino Maru Gothic ProN","Yu Gothic",sans-serif;font-size:12px;letter-spacing:.13em;color:#80552e;border:2px solid #fff;box-shadow:0 4px 0 #e8bd4e,0 0 0 1px #f4d779;transform:rotate(-1deg)}
+.archive-wrap{border:3px solid #fff;outline:1.5px dashed #e9c65e;outline-offset:-8px;background:linear-gradient(145deg,#fffefa,#fff4cb);transform:rotate(-.25deg)}
+.archive-label{font-size:14px;font-weight:1000;color:#80532d;text-shadow:1px 1px 0 #fff0ae}
+select{font-family:inherit;font-weight:1000;border:2px solid #fff;box-shadow:0 3px 0 #e6bd4b,0 0 0 1px #efcf70}
+section.panel{border:4px solid #fff;border-radius:29px;box-shadow:0 6px 0 rgba(228,187,81,.3),0 12px 24px rgba(103,73,38,.07);background:linear-gradient(150deg,#fff 0%,#fffdf6 100%)}
+section.panel:before{inset:7px;border:1.5px dashed rgba(226,184,73,.72);border-radius:21px}
+section.panel:after{content:"✧  ⋆";right:17px;top:4px;color:#f1c64e;font-size:25px;text-shadow:1px 2px #fff2bb;transform:rotate(9deg)}
+.panel-heading{font-size:clamp(19px,4vw,23px);font-weight:1000;letter-spacing:.025em;color:#68452b;border-bottom:3px dotted #efd27b;text-shadow:1.5px 2px 0 #fff0a9,-1px -1px 0 #fff;transform:rotate(-.35deg)}
+.heading-mark{border-radius:14px 11px 15px 10px;transform:rotate(-8deg);box-shadow:0 4px 0 #e7bd4b,0 0 0 2px #fff,0 0 0 3px #f0d276}
+.item{border:2px solid #fff;border-radius:21px 17px 22px 18px;outline:1.5px solid #efdfb2;box-shadow:0 4px 0 rgba(230,196,119,.22);background:linear-gradient(145deg,#fffefa,#fffaf0)}
+.panel-schedules .item:nth-of-type(even){transform:rotate(.25deg);background:linear-gradient(145deg,#fffefa,#fff7e4)}
+.panel-schedules .item:nth-of-type(odd){transform:rotate(-.2deg)}
+.panel-events .item{background:linear-gradient(145deg,#fffefa,#fff4ee);border-color:#fff;outline-color:#f0d4c6}
+.date{font-size:14px;font-weight:1000;color:#79501d;padding:5px 14px;background:linear-gradient(180deg,#fff3a9,#ffd94e);border:2px solid #fff;box-shadow:0 3px 0 #e9bd42,0 0 0 1px #edcb68;text-shadow:0 1px #fff7d0;transform:rotate(-1deg)}
+.venue{font-size:17px;font-weight:1000;color:#67452b;text-shadow:1px 1px 0 #fff}
+.note{font-size:14px;line-height:1.85;color:#80664a;font-weight:650}
+.item strong{font-size:17px;font-weight:1000;color:#69452b;line-height:1.45;text-shadow:1px 1px 0 #fff0c1}
+a.ticket{font-size:13px;font-weight:1000;border:2px solid #fff;box-shadow:0 4px 0 #e4b83e,0 0 0 1px #edc85e,0 0 0 3px rgba(255,255,255,.75);transform:rotate(-.5deg)}
+a.ticket:active{transform:translateY(2px) rotate(-.5deg)}
+/* 動員重要ライブは一覧を分けず、該当カードだけ目立たせる */
+.panel-events .item.event-important{position:relative;background:linear-gradient(135deg,#fff0d7 0%,#ffe1d8 52%,#fff4c9 100%);border:2px solid #fff;outline:2px solid #efa69b;box-shadow:0 5px 0 #e9b09b,0 0 0 5px rgba(255,255,255,.72);}
+.event-important .event-title{color:#8b452f;text-shadow:1.5px 2px 0 #fff,2px 3px 0 #ffd36a}
+.important-ribbon{display:inline-flex;align-items:center;gap:4px;margin:0 0 8px;padding:4px 12px 5px;border:2px solid #fff;border-radius:999px;background:linear-gradient(180deg,#ffb9a8,#f28f7c);color:#fff;font-size:12px;font-weight:1000;letter-spacing:.04em;text-shadow:0 1px 2px rgba(120,55,37,.25);box-shadow:0 3px 0 #d97968,0 0 0 1px #e99583;transform:rotate(-2deg)}
+.event-detail{margin-top:8px;font-size:14px;line-height:1.85;color:#80664a;font-weight:650;white-space:pre-wrap}
+.event-detail .detail-line{display:block}
+.event-detail .price-line{color:#85552c;font-weight:1000}
+.panel-events .event-important .event-detail{color:#744b3b}
+.empty-state{border:3px dashed #e8c65e;background:linear-gradient(145deg,#fffefa,#fff5d4)}
+footer{font-weight:900;color:#96744d;text-shadow:1px 1px #fff}
+@media(max-width:420px){.panel-heading{font-size:18px}.item strong{font-size:16px}.note,.event-detail{font-size:13px}}
+
 </style>
 </head>
 <body>
@@ -74,18 +110,28 @@ function render(d){
     if(x.note){const n=document.createElement('div');n.className='note';n.textContent=x.note;el.append(n);}
     if(x.url)addLink(el,x.url,x.linkLabel||'詳細・チケットはこちら');
   });
+  const importantLives=Array.isArray(d.importantLives)?d.importantLives:[];
+  const isImportant=x=>!!x.important||importantLives.some(v=>
+    (x.title&&v.title===x.title)||(x.date&&v.date===x.date&&(!v.venue||!x.venue||v.venue===x.venue))
+  );
   addSection('ライブ詳細',d.events,'events',(el,x)=>{
-    const h=document.createElement('strong');h.textContent=x.title||x.date||'ライブ情報';el.append(h);
-    const n=document.createElement('div');n.className='note';
-    const details=[x.date,x.venue?'📍 '+x.venue:'',x.time,x.price,x.detail].filter(Boolean).join('\n');n.textContent=details;el.append(n);
+    const important=isImportant(x);
+    if(important)el.classList.add('event-important');
+    if(important){const tag=document.createElement('div');tag.className='important-ribbon';tag.textContent='動員重要🔥';el.append(tag);}
+    const h=document.createElement('strong');h.className='event-title';h.textContent=x.title||x.date||'ライブ情報';el.append(h);
+    const n=document.createElement('div');n.className='event-detail';
+    const lines=[
+      x.date?{text:x.date}:null,
+      x.venue?{text:'📍 '+x.venue}:null,
+      x.time?{text:x.time}:null,
+      x.price?{text:'🎫 '+x.price,price:true}:null,
+      x.detail?{text:x.detail}:null
+    ].filter(Boolean);
+    lines.forEach(line=>{const span=document.createElement('span');span.className='detail-line'+(line.price?' price-line':'');span.textContent=line.text;n.append(span);});
+    el.append(n);
     if(x.url)addLink(el,x.url,x.linkLabel||'チケットはこちら');
   });
   addSection('月間特典',d.perks,'perks',(el,x)=>{el.textContent=[x.condition,x.benefit].filter(Boolean).join('：');});
-  addSection('重要ライブ・特典',d.importantLives,'important',(el,x)=>{
-    const h=document.createElement('strong');h.textContent=x.title||x.date||'対象ライブ';el.append(h);
-    const n=document.createElement('div');n.className='note';n.textContent=x.detail||'';el.append(n);
-    if(x.url)addLink(el,x.url,x.linkLabel||'詳細はこちら');
-  });
   if(!root.children.length)root.innerHTML='<div class="empty-state"><span class="empty-star">✧</span><p class="muted">この月の情報はまだ登録されていません。</p></div>';
 }
 function addLink(parent,url,label){
