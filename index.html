@@ -14,354 +14,84 @@
 <meta name="twitter:image" content="ogp.png">
 <title>出演情報</title>
 <style>
-:root{
-  --yellow:#f7d65d;
-  --yellow-deep:#edc443;
-  --cream:#fff9e8;
-  --paper:#fffefa;
-  --brown:#59452f;
-  --brown-soft:#806b50;
-  --pink:#f5c6c5;
-  --pink-deep:#e9a9ad;
-  --orange:#f5b47c;
-  --line:#eadfbf;
-  --shadow:0 7px 0 rgba(224,190,91,.18),0 12px 28px rgba(103,76,31,.07);
-}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{
-  margin:0;
-  color:var(--brown);
-  font-family:"Hiragino Kaku Gothic ProN","Yu Gothic",Meiryo,system-ui,sans-serif;
-  background-color:#fffaf0;
-  background-image:
-    radial-gradient(circle at 8% 12%,rgba(247,214,93,.22) 0 2px,transparent 2.8px),
-    radial-gradient(circle at 92% 28%,rgba(245,198,197,.28) 0 2px,transparent 2.8px),
-    radial-gradient(ellipse at 50% 0%,#fff4c9 0%,transparent 58%);
-  background-size:34px 34px,42px 42px,100% 520px;
-  line-height:1.6;
-}
+:root{--lemon:#ffe36e;--sun:#ffd34f;--gold:#efbd39;--cream:#fff9df;--paper:#fffefa;--brown:#60452e;--soft:#8d7254;--pink:#f8c7c6;--coral:#f4a99b;--line:#f0d98b;--shadow:0 5px 0 rgba(224,177,57,.25),0 12px 25px rgba(100,69,35,.09)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;color:var(--brown);font-family:"Hiragino Kaku Gothic ProN","Yu Gothic",Meiryo,system-ui,sans-serif;line-height:1.65;background-color:#fff9e9;background-image:repeating-linear-gradient(135deg,rgba(255,225,112,.13) 0 9px,transparent 9px 22px),radial-gradient(circle,rgba(244,185,135,.24) 1.5px,transparent 2px);background-size:auto,25px 25px}
 button,select{font:inherit}
-header{
-  position:relative;
-  overflow:hidden;
-  text-align:center;
-  padding:26px 16px 24px;
-  background:linear-gradient(145deg,#fff0a9 0%,#fff9e9 56%,#ffe8df 100%);
-  border-bottom:2px solid #f2dfa2;
-}
-header:before,header:after{
-  content:"";
-  position:absolute;
-  border-radius:50%;
-  pointer-events:none;
-}
-header:before{
-  width:190px;height:190px;left:-74px;top:-100px;
-  border:16px solid rgba(255,255,255,.55);
-  box-shadow:0 0 0 8px rgba(247,214,93,.16);
-}
-header:after{
-  width:135px;height:135px;right:-48px;bottom:-82px;
-  background:rgba(245,198,197,.28);
-  border:8px solid rgba(255,255,255,.5);
-}
-.header-inner{position:relative;z-index:1;max-width:760px;margin:auto}
-header img{
-  display:block;
-  width:min(100%,720px);
-  height:auto;
-  margin:0 auto;
-  border-radius:20px;
-  filter:drop-shadow(0 7px 0 rgba(255,255,255,.85)) drop-shadow(0 10px 14px rgba(113,80,29,.12));
-}
-.header-caption{
-  display:inline-block;
-  margin:15px auto 0;
-  padding:5px 17px 6px;
-  color:#8d7042;
-  background:rgba(255,255,255,.78);
-  border:1px solid rgba(230,204,128,.8);
-  border-radius:999px;
-  font-size:11px;
-  font-weight:800;
-  letter-spacing:.16em;
-}
-main{width:min(100%,850px);margin:0 auto;padding:20px 14px 34px}
-.archive-wrap{
-  position:relative;
-  display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;
-  padding:15px 16px;
-  margin:0 0 18px;
-  background:rgba(255,255,255,.88);
-  border:2px solid #fff;
-  border-radius:22px;
-  box-shadow:var(--shadow);
-}
-.archive-wrap:before{
-  content:"";position:absolute;top:-7px;left:25px;width:48px;height:14px;
-  background:rgba(245,198,197,.75);border-radius:3px;transform:rotate(-5deg);
-}
-.archive-label{font-size:13px;font-weight:900;letter-spacing:.08em}
-.select-wrap{position:relative}
-select{
-  appearance:none;
-  min-width:145px;
-  padding:10px 38px 10px 15px;
-  color:var(--brown);
-  background:#fff9e7;
-  border:1.5px solid #efd98d;
-  border-radius:999px;
-  font-weight:800;
-  outline:none;
-  cursor:pointer;
-}
-.select-wrap:after{
-  content:"⌄";position:absolute;right:15px;top:6px;
-  color:#a27a31;font-size:18px;pointer-events:none;
-}
-#content{display:grid;gap:18px}
-section.panel{
-  position:relative;
-  padding:18px 17px 15px;
-  background:rgba(255,255,255,.94);
-  border:2px solid #fff;
-  border-radius:24px;
-  box-shadow:var(--shadow);
-  overflow:hidden;
-}
-section.panel:after{
-  content:"";position:absolute;right:-23px;top:-28px;width:82px;height:82px;
-  border-radius:50%;background:rgba(247,214,93,.16);pointer-events:none;
-}
-.panel-heading{
-  position:relative;z-index:1;
-  display:flex;align-items:center;gap:10px;
-  margin:0 0 14px;
-  padding:0 2px 11px;
-  border-bottom:2px dashed #f0dfac;
-  font-size:18px;font-weight:900;letter-spacing:.035em;
-}
-.heading-mark{
-  display:grid;place-items:center;flex:0 0 34px;height:34px;
-  color:#8b682d;background:#fff0a9;border:2px solid #fff;
-  border-radius:12px;box-shadow:0 2px 0 #edcf70;
-  font-size:17px;transform:rotate(-5deg);
-}
-.panel-schedules .heading-mark{background:#fff0a9}
-.panel-events .heading-mark{background:#ffe3d2}
-.panel-perks .heading-mark{background:#ffe4e7}
-.panel-important .heading-mark{background:#f9d6dc}
-.item{
-  position:relative;
-  padding:13px 14px;
-  margin:0 0 11px;
-  background:#fffdf6;
-  border:1.5px solid #f1e6c8;
-  border-radius:17px;
-}
-.item:last-child{margin-bottom:1px}
-.panel-schedules .item:nth-of-type(even){background:#fffaf0}
-.panel-events .item{background:#fffaf7;border-color:#f4dfd3}
-.panel-perks .item{background:#fff8f8;border-color:#f2dddd}
-.panel-important .item{
-  background:linear-gradient(135deg,#fff5f4,#fffaf0);
-  border:1.5px solid #efc8c9;
-  box-shadow:inset 4px 0 0 #efb5b7;
-}
-.date{
-  display:inline-block;
-  color:#9a6c1d;
-  background:#fff0b5;
-  border:1px solid #f2df9d;
-  border-radius:999px;
-  padding:3px 11px;
-  font-size:13px;font-weight:900;
-  letter-spacing:.025em;
-}
-.venue{font-weight:900;font-size:16px;margin-top:7px}
-.note{font-size:13px;color:var(--brown-soft);white-space:pre-wrap;line-height:1.75;margin-top:6px}
-.item strong{font-size:15px;font-weight:900}
-a.ticket{
-  display:inline-flex;align-items:center;justify-content:center;gap:7px;
-  min-height:37px;
-  background:linear-gradient(180deg,#ffe98d,#f7d65d);
-  color:#624b25;text-decoration:none;font-weight:900;font-size:12px;
-  border:1.5px solid #f0cf5c;border-radius:999px;
-  padding:8px 15px;margin:10px 5px 0 0;
-  box-shadow:0 3px 0 #e9c24e;
-  transition:transform .15s ease,box-shadow .15s ease;
-}
-a.ticket:after{content:"↗";font-size:12px}
-a.ticket:active{transform:translateY(2px);box-shadow:0 1px 0 #e9c24e}
-.panel-important a.ticket{background:linear-gradient(180deg,#fbd8d8,#f3bfc2);border-color:#eab0b4;box-shadow:0 3px 0 #dfa2a7;color:#70464a}
-.muted{font-size:13px;color:#98866a}
-.empty-state{
-  padding:23px 16px;text-align:center;
-  background:rgba(255,255,255,.88);
-  border:2px dashed #ead9a8;border-radius:20px;
-}
-.empty-state .empty-star{display:block;color:#e7bf52;font-size:25px;margin-bottom:4px}
-#status{padding:20px 12px;text-align:center;color:#88785b;font-size:13px}
-footer{
-  position:relative;text-align:center;padding:18px 12px 26px;
-  color:#a08b68;font-size:11px;letter-spacing:.12em;
-}
-footer:before{content:"✳  ✧  ✳";display:block;color:#e8c65e;font-size:15px;letter-spacing:.55em;margin-bottom:5px}
-@media(min-width:700px){
-  main{padding:26px 22px 42px}
-  section.panel{padding:21px 22px 18px}
-  .panel-schedules .item{padding:15px 17px}
-  .twocol{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-}
-@media(max-width:420px){
-  header{padding:20px 13px 19px}
-  main{padding:16px 11px 28px}
-  section.panel{padding:15px 13px 13px;border-radius:21px}
-  .panel-heading{font-size:16px}
-  .item{padding:11px 12px}
-  .archive-wrap{gap:8px}
-}
+header{position:relative;isolation:isolate;overflow:hidden;text-align:center;padding:24px 14px 29px;background:linear-gradient(145deg,#ffe36d 0%,#fff2b8 48%,#ffe2d9 100%);border-bottom:4px solid #fff;box-shadow:0 4px 0 #f0d47d}
+header:before,header:after{content:"";position:absolute;z-index:-1;pointer-events:none;border-radius:50%;border:10px solid rgba(255,255,255,.55)}header:before{width:180px;height:180px;left:-78px;top:-105px;box-shadow:0 0 0 7px rgba(255,196,67,.22)}header:after{width:145px;height:145px;right:-48px;bottom:-95px;background:rgba(255,255,255,.2)}
+.header-inner{position:relative;max-width:760px;margin:auto}.header-inner:before{content:"✦  ☀  ✧";position:absolute;left:2%;top:5%;font-size:clamp(18px,4vw,30px);color:#fff;text-shadow:0 2px 0 #e8b93d;transform:rotate(-12deg)}.header-inner:after{content:"☾  ✧  ★";position:absolute;right:1%;bottom:5%;font-size:clamp(18px,4vw,28px);color:#fff;text-shadow:0 2px 0 #e8b93d;transform:rotate(10deg)}
+header img{display:block;width:min(100%,720px);height:auto;margin:0 auto;border:5px solid #fff;border-radius:22px;box-shadow:0 5px 0 #edc64d,0 10px 18px rgba(105,73,31,.13)}.header-caption{display:inline-block;margin:17px auto 0;padding:6px 19px 7px;color:#795b36;background:#fffdf3;border:2px solid #fff;border-radius:999px;box-shadow:0 3px 0 #e8c65f;font-size:11px;font-weight:900;letter-spacing:.18em}
+main{width:min(100%,850px);margin:0 auto;padding:24px 14px 38px}.archive-wrap{position:relative;display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;padding:17px 16px;margin:0 0 22px;background:linear-gradient(180deg,#fffefa,#fff8df);border:3px solid #fff;border-radius:24px;box-shadow:var(--shadow)}.archive-wrap:before{content:"";position:absolute;top:-8px;left:28px;width:54px;height:15px;background:rgba(248,199,198,.82);border:1px solid rgba(255,255,255,.8);border-radius:4px;transform:rotate(-5deg)}.archive-label{font-size:13px;font-weight:900;letter-spacing:.08em}.select-wrap{position:relative}select{appearance:none;min-width:155px;padding:10px 40px 10px 16px;color:var(--brown);background:#fff4bf;border:2px solid #f0cf64;border-radius:999px;font-weight:900;outline:none;cursor:pointer;box-shadow:0 3px 0 #e9c34f}.select-wrap:after{content:"⌄";position:absolute;right:15px;top:5px;color:#946b2d;font-size:20px;pointer-events:none}
+#content{display:grid;gap:21px}section.panel{position:relative;padding:19px 17px 16px;background:linear-gradient(155deg,#fff 0%,#fffdf5 100%);border:3px solid #fff;border-radius:27px;box-shadow:var(--shadow);overflow:hidden}section.panel:before{content:"";position:absolute;inset:6px;border:1.5px dashed rgba(231,194,91,.65);border-radius:19px;pointer-events:none}section.panel:after{content:"✧";position:absolute;right:13px;top:5px;color:#f0d06a;font-size:27px;transform:rotate(12deg);pointer-events:none}
+.panel-heading{position:relative;z-index:1;display:flex;align-items:center;gap:11px;margin:0 0 15px;padding:0 3px 12px;border-bottom:2px dashed #efd98f;font-size:19px;font-weight:1000;letter-spacing:.04em;text-shadow:1px 2px 0 #fff0b6}.heading-mark{display:grid;place-items:center;flex:0 0 37px;height:37px;color:#79572c;background:linear-gradient(145deg,#fff0a6,#ffd85d);border:3px solid #fff;border-radius:13px;box-shadow:0 3px 0 #e8c04d,0 0 0 1px #f2d47c;font-size:18px;transform:rotate(-5deg)}.panel-events .heading-mark{background:linear-gradient(145deg,#ffe4d7,#ffc9b6);box-shadow:0 3px 0 #e9ad98,0 0 0 1px #f2c6b6}.panel-perks .heading-mark{background:linear-gradient(145deg,#ffe5e9,#ffcbd2);box-shadow:0 3px 0 #e8b2bc,0 0 0 1px #f0c5cc}.panel-important .heading-mark{background:linear-gradient(145deg,#ffe0a4,#ffc46d);box-shadow:0 3px 0 #e7aa4b,0 0 0 1px #f0c77f}
+.item{position:relative;z-index:1;padding:14px 15px;margin:0 0 12px;background:#fffdf4;border:2px solid #f3e5b9;border-radius:19px;box-shadow:0 3px 0 rgba(232,204,126,.18)}.item:last-child{margin-bottom:1px}.panel-schedules .item:nth-of-type(even){background:#fff9e8}.panel-events .item{background:#fff8f4;border-color:#f4ddd2}.panel-perks .item{background:#fff7f8;border-color:#f1d9dc}.panel-important .item{background:linear-gradient(135deg,#fff1ed,#fff9e8);border-color:#efc1b9;box-shadow:inset 5px 0 0 #efb1a9,0 3px 0 rgba(232,204,126,.18)}
+.date{display:inline-block;color:#80591e;background:linear-gradient(180deg,#fff1a9,#ffdf67);border:1.5px solid #efc84f;border-radius:999px;padding:4px 12px;font-size:13px;font-weight:1000;letter-spacing:.025em;box-shadow:0 2px 0 #e9c24d}.venue{font-weight:1000;font-size:16px;margin-top:8px}.venue:before{content:"📍";display:inline-block;margin-right:5px;font-size:14px}.note{font-size:13px;color:var(--soft);white-space:pre-wrap;line-height:1.8;margin-top:7px}.item strong{font-size:16px;font-weight:1000;display:block}.panel-events .note{margin-top:8px}.panel-events .note{white-space:pre-wrap}
+a.ticket{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:39px;background:linear-gradient(180deg,#ffeb9c,#ffd34f);color:#624922;text-decoration:none;font-weight:1000;font-size:12px;border:2px solid #fff;border-radius:999px;padding:8px 16px;margin:11px 6px 0 0;box-shadow:0 3px 0 #e4b83e,0 0 0 1px #edc85e;transition:transform .15s ease,box-shadow .15s ease}a.ticket:after{content:"↗";font-size:12px}a.ticket:active{transform:translateY(2px);box-shadow:0 1px 0 #e4b83e}.panel-important a.ticket{background:linear-gradient(180deg,#ffdcd8,#f5b9b4);box-shadow:0 3px 0 #df9e99,0 0 0 1px #eab0aa;color:#70464a}.muted{font-size:13px;color:#98866a}.empty-state{padding:26px 16px;text-align:center;background:rgba(255,255,255,.92);border:3px dashed #ead28a;border-radius:23px;box-shadow:var(--shadow)}.empty-state .empty-star{display:block;color:#e7bf52;font-size:29px;margin-bottom:4px;text-shadow:1px 2px #fff0b5}#status{padding:22px 12px;text-align:center;color:#88785b;font-size:13px}footer{position:relative;text-align:center;padding:20px 12px 29px;color:#9a805b;font-size:11px;letter-spacing:.13em}footer:before{content:"☀  ✧  ☾  ✧  ☀";display:block;color:#e6bd4f;font-size:17px;letter-spacing:.4em;margin-bottom:5px}
+@media(min-width:700px){main{padding:29px 22px 46px}section.panel{padding:22px 23px 19px}.panel-schedules .item{padding:16px 18px}.twocol{display:grid;grid-template-columns:1fr 1fr;gap:12px}}
+@media(max-width:420px){header{padding:19px 12px 22px}header img{border-radius:17px;border-width:4px}main{padding:18px 11px 30px}section.panel{padding:16px 13px 14px;border-radius:23px}.panel-heading{font-size:17px}.item{padding:12px 12px}.archive-wrap{gap:9px}.header-inner:before{left:0}.header-inner:after{right:0}}
 </style>
 </head>
 <body>
-<header>
-  <div class="header-inner">
-    <img src="ogp.png" alt="出演情報">
-    <div class="header-caption">LIVE & EVENT INFORMATION</div>
-  </div>
-</header>
-
+<header><div class="header-inner"><img src="ogp.png" alt="出演情報"><div class="header-caption">LIVE &amp; EVENT INFORMATION</div></div></header>
 <main>
-  <div class="archive-wrap">
-    <label class="archive-label" for="month">月を選択</label>
-    <div class="select-wrap"><select id="month" aria-label="表示する月を選択"></select></div>
-  </div>
+  <div class="archive-wrap"><label class="archive-label" for="month">月を選択</label><div class="select-wrap"><select id="month" aria-label="表示する月を選択"></select></div></div>
   <div id="content"><div id="status">情報を読み込んでいます…</div></div>
 </main>
 <footer>出演情報</footer>
-
 <script>
 const API_URL='https://script.google.com/macros/s/AKfycbwaEbzRniWzjCSXbNfD4PIhxk6V-ro9HTZqlhqJqmDQYBjciEhVrQmf_7bCZ0liomZa3Q/exec';
 const $=id=>document.getElementById(id);
-
 function load(month=''){
-  if(!API_URL.startsWith('https://')){
-    $('status').textContent='管理者がGASのURLを設定してください。';
-    return;
-  }
+  if(!API_URL.startsWith('https://')){$('status').textContent='管理者がGASのURLを設定してください。';return;}
   const cb='showData';
   window.showData=data=>{
-    const sel=$('month');
-    const old=sel.value;
-    sel.innerHTML='';
-    (data.months||[]).forEach(m=>{
-      const o=document.createElement('option');
-      o.value=m;
-      o.textContent=m.replace('-','年')+'月';
-      sel.append(o);
-    });
-    if(month && (data.months||[]).includes(month))sel.value=month;
-    else if(old && (data.months||[]).includes(old))sel.value=old;
+    const sel=$('month');const old=sel.value;sel.innerHTML='';
+    (data.months||[]).forEach(m=>{const o=document.createElement('option');o.value=m;o.textContent=m.replace('-','年')+'月';sel.append(o);});
+    if(month&&(data.months||[]).includes(month))sel.value=month;
+    else if(old&&(data.months||[]).includes(old))sel.value=old;
     else sel.value=data.latestMonth||'';
     render(data.data);
   };
   const s=document.createElement('script');
   s.src=API_URL+'?action=public&month='+encodeURIComponent(month)+'&callback='+cb+'&_='+Date.now();
-  s.onerror=()=>{
-    $('content').innerHTML='<div class="empty-state"><span class="empty-star">✧</span><p class="muted">情報を読み込めませんでした。管理者にお問い合わせください。</p></div>';
-  };
+  s.onerror=()=>{$('content').innerHTML='<div class="empty-state"><span class="empty-star">✧</span><p class="muted">情報を読み込めませんでした。管理者にお問い合わせください。</p></div>';};
   document.body.append(s);
 }
-
 function render(d){
-  const root=$('content');
-  root.innerHTML='';
-  if(!d){
-    root.innerHTML='<div class="empty-state"><span class="empty-star">✧</span><p class="muted">この月の公開情報はありません。</p></div>';
-    return;
-  }
-
+  const root=$('content');root.innerHTML='';
+  if(!d){root.innerHTML='<div class="empty-state"><span class="empty-star">✧</span><p class="muted">この月の公開情報はありません。</p></div>';return;}
   const addSection=(title,items,kind,fn)=>{
     if(!items||!items.length)return;
-    const sec=document.createElement('section');
-    sec.className='panel panel-'+kind;
-    const h=document.createElement('h2');
-    h.className='panel-heading';
-    const mark=document.createElement('span');
-    mark.className='heading-mark';
-    mark.textContent=kind==='schedules'?'♪':kind==='events'?'✦':kind==='perks'?'♡':'★';
-    h.append(mark,document.createTextNode(title));
-    sec.append(h);
-    items.forEach(item=>{
-      const div=document.createElement('div');
-      div.className='item';
-      fn(div,item);
-      sec.append(div);
-    });
-    root.append(sec);
+    const sec=document.createElement('section');sec.className='panel panel-'+kind;
+    const h=document.createElement('h2');h.className='panel-heading';
+    const mark=document.createElement('span');mark.className='heading-mark';mark.textContent=kind==='schedules'?'♪':kind==='events'?'✦':kind==='perks'?'♡':'★';
+    h.append(mark,document.createTextNode(title));sec.append(h);
+    items.forEach(item=>{const div=document.createElement('div');div.className='item';fn(div,item);sec.append(div);});root.append(sec);
   };
-
   addSection('出演スケジュール',d.schedules,'schedules',(el,x)=>{
-    const date=document.createElement('div');
-    date.className='date';
-    date.textContent=x.date||'日程未定';
-    el.append(date);
-    const venue=document.createElement('div');
-    venue.className='venue';
-    venue.textContent=x.venue||'';
-    el.append(venue);
-    if(x.note){
-      const n=document.createElement('div');
-      n.className='note';
-      n.textContent=x.note;
-      el.append(n);
-    }
+    const date=document.createElement('div');date.className='date';date.textContent=x.date||'日程未定';el.append(date);
+    const venue=document.createElement('div');venue.className='venue';venue.textContent=x.venue||'';el.append(venue);
+    if(x.note){const n=document.createElement('div');n.className='note';n.textContent=x.note;el.append(n);}
     if(x.url)addLink(el,x.url,x.linkLabel||'詳細・チケットはこちら');
   });
-
   addSection('ライブ詳細',d.events,'events',(el,x)=>{
-    const h=document.createElement('strong');
-    h.textContent=x.title||x.date||'ライブ情報';
-    el.append(h);
-    const n=document.createElement('div');
-    n.className='note';
-    n.textContent=[x.date,x.venue,x.time,x.price,x.detail].filter(Boolean).join('\n');
-    el.append(n);
+    const h=document.createElement('strong');h.textContent=x.title||x.date||'ライブ情報';el.append(h);
+    const n=document.createElement('div');n.className='note';
+    const details=[x.date,x.venue?'📍 '+x.venue:'',x.time,x.price,x.detail].filter(Boolean).join('\n');n.textContent=details;el.append(n);
     if(x.url)addLink(el,x.url,x.linkLabel||'チケットはこちら');
   });
-
-  addSection('月間特典',d.perks,'perks',(el,x)=>{
-    el.textContent=[x.condition,x.benefit].filter(Boolean).join('：');
-  });
-
+  addSection('月間特典',d.perks,'perks',(el,x)=>{el.textContent=[x.condition,x.benefit].filter(Boolean).join('：');});
   addSection('重要ライブ・特典',d.importantLives,'important',(el,x)=>{
-    const h=document.createElement('strong');
-    h.textContent=x.title||x.date||'対象ライブ';
-    el.append(h);
-    const n=document.createElement('div');
-    n.className='note';
-    n.textContent=x.detail||'';
-    el.append(n);
+    const h=document.createElement('strong');h.textContent=x.title||x.date||'対象ライブ';el.append(h);
+    const n=document.createElement('div');n.className='note';n.textContent=x.detail||'';el.append(n);
     if(x.url)addLink(el,x.url,x.linkLabel||'詳細はこちら');
   });
-
-  if(!root.children.length){
-    root.innerHTML='<div class="empty-state"><span class="empty-star">✧</span><p class="muted">この月の情報はまだ登録されていません。</p></div>';
-  }
+  if(!root.children.length)root.innerHTML='<div class="empty-state"><span class="empty-star">✧</span><p class="muted">この月の情報はまだ登録されていません。</p></div>';
 }
-
 function addLink(parent,url,label){
   if(!/^https?:\/\//i.test(url))return;
-  const a=document.createElement('a');
-  a.className='ticket';
-  a.href=url;
-  a.target='_blank';
-  a.rel='noopener noreferrer';
-  a.textContent=label;
-  parent.append(a);
+  const a=document.createElement('a');a.className='ticket';a.href=url;a.target='_blank';a.rel='noopener noreferrer';a.textContent=label;parent.append(a);
 }
-
 $('month').addEventListener('change',()=>load($('month').value));
 load();
 </script>
