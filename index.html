@@ -211,6 +211,21 @@ function load(month=''){
   s.onerror=()=>{$('content').innerHTML='<div class="empty-state"><span class="empty-star">✧</span><p class="muted">情報を読み込めませんでした。管理者にお問い合わせください。</p></div>';};
   document.body.append(s);
 }
+
+function formatDate(value){
+  if(!value) return '';
+  const m=String(value).match(/^(\d{4})-(\d{1,2})-(\d{1,2})$/);
+  if(!m) return value;
+
+  const y=Number(m[1]);
+  const mo=Number(m[2]);
+  const day=Number(m[3]);
+  const date=new Date(y,mo-1,day);
+  const weekdays=['日','月','火','水','木','金','土'];
+
+  return `${y}年${mo}月${day}日（${weekdays[date.getDay()]}）`;
+}
+  
 function render(d){
   const root=$('content');root.innerHTML='';
   if(!d){root.innerHTML='<div class="empty-state"><span class="empty-star">✧</span><p class="muted">この月の公開情報はありません。</p></div>';return;}
