@@ -238,7 +238,7 @@ function render(d){
     items.forEach(item=>{const div=document.createElement('div');div.className='item';fn(div,item);sec.append(div);});root.append(sec);
   };
   addSection('出演スケジュール',d.schedules,'schedules',(el,x)=>{
-    const date=document.createElement('div');date.className='date';date.textContent=x.date||'日程未定';el.append(date);
+    const date=document.createElement('div');date.className='date';date.textContent=x.date ? formatDate(x.date) : '日程未定';el.append(date);
     const venue=document.createElement('div');venue.className='venue';venue.textContent=x.venue||'';el.append(venue);
     if(x.note){const n=document.createElement('div');n.className='note';n.textContent=x.note;el.append(n);}
     if(x.url)addLink(el,x.url,x.linkLabel||'詳細・チケットはこちら');
@@ -254,7 +254,7 @@ function render(d){
     const h=document.createElement('strong');h.className='event-title';h.textContent=x.title||x.date||'ライブ情報';el.append(h);
     const n=document.createElement('div');n.className='event-detail';
     const lines=[
-      x.date?{text:x.date}:null,
+      x.date?{text:formatDate(x.date)}:null,
       x.venue?{text:'📍 '+x.venue}:null,
       x.time?{text:'🕒 '+x.time}:null,
       x.price?{text:'🎫 '+x.price,price:true}:null,
