@@ -123,7 +123,7 @@ function render(d){
     const lines=[
       x.date?{text:x.date}:null,
       x.venue?{text:'📍 '+x.venue}:null,
-      x.time?{text:x.time}:null,
+      x.time?{text:'🕒 'x.time}:null,
       x.price?{text:'🎫 '+x.price,price:true}:null,
       x.detail?{text:x.detail}:null
     ].filter(Boolean);
