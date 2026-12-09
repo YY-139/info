@@ -195,21 +195,59 @@ a.ticket{
 <script>
 const API_URL='https://script.google.com/macros/s/AKfycbwaEbzRniWzjCSXbNfD4PIhxk6V-ro9HTZqlhqJqmDQYBjciEhVrQmf_7bCZ0liomZa3Q/exec';
 const $=id=>document.getElementById(id);
+
 function load(month=''){
-  if(!API_URL.startsWith('https://')){$('status').textContent='管理者がGASのURLを設定してください。';return;}
+  const status=$('status');
+  const oldScript=document.getElementById('api-script');
+  if(oldScript) oldScript.remove();
+
+  if(!API_URL.startsWith('https://')){
+    status.textContent='管理者がGASのURLを設定してください。';
+    return;
+  }
+
   const cb='showData';
-  window.showData=data=>{
-    const sel=$('month');const old=sel.value;sel.innerHTML='';
-    (data.months||[]).forEach(m=>{const o=document.createElement('option');o.value=m;o.textContent=m.replace('-','年')+'月';sel.append(o);});
-    if(month&&(data.months||[]).includes(month))sel.value=month;
-    else if(old&&(data.months||[]).includes(old))sel.value=old;
+
+  window[cb]=data=>{
+    const sel=$('month');
+    const old=sel.value;
+    sel.innerHTML='';
+
+    (data.months||[]).forEach(m=>{
+      const o=document.createElement('option');
+      o.value=m;
+      o.textContent=m.replace('-','年')+'月';
+      sel.append(o);
+    });
+
+    if(month&&(data.months||[]).includes(month)) sel.value=month;
+    else if(old&&(data.months||[]).includes(old)) sel.value=old;
     else sel.value=data.latestMonth||'';
+
     render(data.data);
+
+    const script=document.getElementById('api-script');
+    if(script) script.remove();
   };
+
   const s=document.createElement('script');
+  s.id='api-script';
   s.src=API_URL+'?action=public&month='+encodeURIComponent(month)+'&callback='+cb+'&_='+Date.now();
-  s.onerror=()=>{$('content').innerHTML='<div class="empty-state"><span class="empty-star">✧</span><p class="muted">情報を読み込めませんでした。管理者にお問い合わせください。</p></div>';};
+
+  s.onerror=()=>{
+    $('content').innerHTML=
+      '<div class="empty-state"><span class="empty-star">✧</span><p class="muted">読み込みに失敗しました（通信エラー）。</p></div>';
+    s.remove();
+  };
+
   document.body.append(s);
+  setTimeout(()=>{
+    if(document.getElementById('api-script')){
+      $('content').innerHTML=
+        '<div class="empty-state"><span class="empty-star">✧</span><p class="muted">読み込みがタイムアウトしました。</p></div>';
+      s.remove();
+    }
+  },15000);
 }
 
 function formatDate(value){
