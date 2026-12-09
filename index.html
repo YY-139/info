@@ -273,12 +273,20 @@ function render(d){
     const h=document.createElement('h2');h.className='panel-heading';
     const mark=document.createElement('span');mark.className='heading-mark';mark.textContent=kind==='schedules'?'♪':kind==='events'?'✦':kind==='perks'?'♡':'★';
     h.append(mark,document.createTextNode(title));sec.append(h);
-    const sortedItems = [...items].sort((a,b)=>{
-  　return String(a.date || '9999-12-31')
-    .localeCompare(String(b.date || '9999-12-31'));
-　});
+      const sortedItems = [...items].sort((a, b) => {
+      const dateA = String(a.date || '9999-12-31');
+      const dateB = String(b.date || '9999-12-31');
+      return dateA.localeCompare(dateB);
+    });
 
-sortedItems.forEach(item=>{const div=document.createElement('div');div.className='item';fn(div,item);sec.append(div);});root.append(sec);
+    sortedItems.forEach(item => {
+      const div = document.createElement('div');
+      div.className = 'item';
+      fn(div, item);
+      sec.append(div);
+    });
+
+    root.append(sec);
   };
   addSection('出演スケジュール',d.schedules,'schedules',(el,x)=>{
     const date=document.createElement('div');date.className='date';date.textContent=x.date ? formatDate(x.date) : '日程未定';el.append(date);
